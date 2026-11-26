@@ -1,0 +1,79 @@
+.ai-response {
+  color: #e5e7eb;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.ai-response h1,
+.ai-response h2,
+.ai-response h3 {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  line-height: 1.4;
+}
+
+.ai-response h1 {
+  font-size: 24px;
+}
+
+.ai-response h2 {
+  font-size: 20px;
+}
+
+.ai-response h3 {
+  font-size: 17px;
+}
+
+.ai-response p {
+  margin: 12px 0;
+}
+
+.ai-response strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ai-response ul,
+.ai-response ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.ai-response li {
+  margin: 6px 0;
+}
+
+.ai-response pre {
+  background: #111827;
+  border: 1px solid #303244;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.ai-response code {
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+}
+
+.ai-response p code {
+  background: #29263b;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+.ai-response blockquote {
+  border-left: 3px solid #8b5cf6;
+  padding-left: 14px;
+  color: #b8b8c8;
+  margin: 16px 0;
+}
+
+.ai-response hr {
+  border: none;
+  border-top: 1px solid #303244;
+  margin: 20px 0;
+}

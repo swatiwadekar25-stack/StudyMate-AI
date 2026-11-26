@@ -1,28 +1,33 @@
 
 import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import AIResponse from "../components/AIResponse.jsx";
 import "../assistant.css";
 
 const prompts = [
   {
     icon: "📅",
     title: "Create a study plan",
-    prompt: "Create a personalized 7-day study plan for learning MERN stack.",
+    prompt:
+      "Create a personalized 7-day study plan for learning MERN stack.",
   },
   {
     icon: "💡",
     title: "Explain a concept",
-    prompt: "Explain JavaScript promises and async await with examples.",
+    prompt:
+      "Explain JavaScript promises and async await with examples.",
   },
   {
     icon: "📝",
     title: "Generate practice questions",
-    prompt: "Generate 10 beginner JavaScript practice questions.",
+    prompt:
+      "Generate 10 beginner JavaScript practice questions.",
   },
   {
     icon: "🎯",
     title: "Prepare for interviews",
-    prompt: "Help me prepare for a full-stack developer interview.",
+    prompt:
+      "Help me prepare for a full-stack developer interview.",
   },
 ];
 
@@ -36,7 +41,9 @@ export default function AssistantPage() {
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
   }, [messages, loading]);
 
   const sendMessage = async (text = input) => {
@@ -45,8 +52,16 @@ export default function AssistantPage() {
     if (!message || loading) return;
 
     const previousMessages = messages;
-    const userMessage = { role: "user", content: message };
-    const updatedMessages = [...previousMessages, userMessage];
+
+    const userMessage = {
+      role: "user",
+      content: message,
+    };
+
+    const updatedMessages = [
+      ...previousMessages,
+      userMessage,
+    ];
 
     setMessages(updatedMessages);
     setInput("");
@@ -62,13 +77,18 @@ export default function AssistantPage() {
 
       setMessages([
         ...updatedMessages,
-        { role: "assistant", content: data.reply },
+        {
+          role: "assistant",
+          content: data.reply,
+        },
       ]);
     } catch (err) {
       setMessages(previousMessages);
       setInput(message);
+
       setError(
-        err.response?.data?.message || "Unable to connect with AI."
+        err.response?.data?.message ||
+          "Unable to connect with AI."
       );
     } finally {
       setLoading(false);
@@ -77,6 +97,7 @@ export default function AssistantPage() {
 
   const startNewChat = () => {
     if (loading) return;
+
     setMessages([]);
     setInput("");
     setError("");
@@ -87,6 +108,7 @@ export default function AssistantPage() {
       <aside className="ai-assistant-sidebar">
         <div className="ai-sidebar-heading">
           <div className="ai-logo">✦</div>
+
           <div>
             <h2>StudyMate AI</h2>
             <p>Your Learning Companion</p>
@@ -103,9 +125,18 @@ export default function AssistantPage() {
 
         <div className="ai-sidebar-section">
           <span>YOUR LEARNING ASSISTANT</span>
-          <div className="ai-sidebar-item active">✦ AI Study Assistant</div>
-          <div className="ai-sidebar-item">📚 Learning Support</div>
-          <div className="ai-sidebar-item">🎯 Study Guidance</div>
+
+          <div className="ai-sidebar-item active">
+            ✦ AI Study Assistant
+          </div>
+
+          <div className="ai-sidebar-item">
+            📚 Learning Support
+          </div>
+
+          <div className="ai-sidebar-item">
+            🎯 Study Guidance
+          </div>
         </div>
 
         <div className="ai-sidebar-bottom">
@@ -118,7 +149,9 @@ export default function AssistantPage() {
         <header className="ai-assistant-topbar">
           <div>
             <h2>AI Study Assistant</h2>
-            <p>Your personal AI-powered learning companion</p>
+            <p>
+              Your personal AI-powered learning companion
+            </p>
           </div>
 
           <button
@@ -134,14 +167,18 @@ export default function AssistantPage() {
           {messages.length === 0 ? (
             <div className="ai-welcome">
               <div className="ai-welcome-icon">✦</div>
+
               <h1>Hi! I'm your AI Study Buddy.</h1>
+
               <p>
                 Ask questions, understand difficult concepts,
                 practice coding and improve your learning.
               </p>
 
               <div className="ai-quick-prompts">
-                <h3>What would you like to work on today?</h3>
+                <h3>
+                  What would you like to work on today?
+                </h3>
 
                 <div className="ai-prompt-grid">
                   {prompts.map((item) => (
@@ -165,11 +202,15 @@ export default function AssistantPage() {
                 <div
                   key={index}
                   className={`ai-message-row ${
-                    message.role === "user" ? "user-row" : "assistant-row"
+                    message.role === "user"
+                      ? "user-row"
+                      : "assistant-row"
                   }`}
                 >
                   {message.role === "assistant" && (
-                    <div className="ai-message-avatar">✦</div>
+                    <div className="ai-message-avatar">
+                      ✦
+                    </div>
                   )}
 
                   <div
@@ -179,16 +220,23 @@ export default function AssistantPage() {
                         : "assistant-bubble"
                     }`}
                   >
-                    <div style={{ whiteSpace: "pre-wrap" }}>
-                      {message.content}
-                    </div>
+                    {message.role === "assistant" ? (
+                      <AIResponse content={message.content} />
+                    ) : (
+                      <div className="ai-user-message">
+                        {message.content}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
 
               {loading && (
                 <div className="ai-message-row assistant-row">
-                  <div className="ai-message-avatar">✦</div>
+                  <div className="ai-message-avatar">
+                    ✦
+                  </div>
+
                   <div className="ai-message-bubble assistant-bubble">
                     AI is thinking...
                   </div>
@@ -201,8 +249,18 @@ export default function AssistantPage() {
         </div>
 
         <div className="ai-input-section">
-          <label style={{ display: "block", marginBottom: 10 }}>
-            <span style={{ fontSize: 11, color: "#aeb3cc" }}>
+          <label
+            style={{
+              display: "block",
+              marginBottom: 10,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 11,
+                color: "#aeb3cc",
+              }}
+            >
               Learning Mode:{" "}
             </span>
 
@@ -225,7 +283,11 @@ export default function AssistantPage() {
             </select>
           </label>
 
-          {error && <div className="ai-error-message">{error}</div>}
+          {error && (
+            <div className="ai-error-message">
+              {error}
+            </div>
+          )}
 
           <form
             className="ai-input-form"
@@ -241,7 +303,10 @@ export default function AssistantPage() {
               rows={2}
               disabled={loading}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey
+                ) {
                   e.preventDefault();
                   sendMessage();
                 }
